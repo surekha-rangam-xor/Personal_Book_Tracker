@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+ 
+{% block content %}
+ 
+<div class="book-form-page">
+    <div class="book-form-card">
+ 
+        <div class="book-form-header">
+            <h2>Add a New Book</h2>
+            <p>Keep track of your reading journey.</p>
+        </div>
+ 
+        <form method="POST">
+            {% csrf_token %}
+ 
+            {% for field in form %}
+                <div class="book-form-field">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+ 
+                    {{ field }}
+ 
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+ 
+                    {% for error in field.errors %}
+                        <p class="text-danger small">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+ 
+            <button type="submit" class="book-submit-btn">
+                Add Book
+            </button>
+        </form>
+ 
+        <a href="{% url 'home' %}" class="book-back-link">
+            ← Back to Home
+        </a>
+ 
+    </div>
+</div>
+ 
+{% endblock %}

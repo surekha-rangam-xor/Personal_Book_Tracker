@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+ 
+{% block title %}Login{% endblock %}
+ 
+{% block content %}
+ 
+<div class="auth-page">
+ 
+    <div class="auth-card">
+ 
+        <div class="auth-header">
+            <h2>Welcome Back!</h2>
+            <p>Login to manage your personal book collection.</p>
+        </div>
+ 
+        <form method="POST">
+            {% csrf_token %}
+ 
+            {% if form.errors %}
+                <p class="text-danger">
+                    Invalid username or password.
+                </p>
+            {% endif %}
+ 
+            {% for field in form %}
+                <div class="auth-field">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                </div>
+            {% endfor %}
+ 
+            <button type="submit" class="auth-button">
+                Login
+            </button>
+ 
+        </form>
+ 
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register</a>
+        </div>
+ 
+    </div>
+ 
+</div>
+ 
+{% endblock %}

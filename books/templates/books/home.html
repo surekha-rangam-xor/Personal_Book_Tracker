@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+ 
+{% block content %}
+ 
+<div class="dashboard-page">
+ 
+    <div class="dashboard-header">
+        <h1>Welcome to Your Reading Space!</h1>
+        <p>Track your books and keep your reading journey organized.</p>
+    </div>
+ 
+    <div class="dashboard-stats">
+ 
+        <div class="stat-card">
+            <h5>Total Books</h5>
+            <h2>{{ total_books }}</h2>
+        </div>
+ 
+        <div class="stat-card">
+            <h5>Currently Reading</h5>
+            <h2>{{ reading_books }}</h2>
+        </div>
+ 
+        <div class="stat-card">
+            <h5>Completed</h5>
+            <h2>{{ completed_books }}</h2>
+        </div>
+ 
+        <div class="stat-card">
+            <h5>Want to Read</h5>
+            <h2>{{ want_to_read_books }}</h2>
+        </div>
+ 
+    </div>
+ 
+    <div class="dashboard-actions">
+        <a href="{% url 'add_book' %}" class="dashboard-btn">
+            + Add New Book
+        </a>
+ 
+        <a href="{% url 'my_books' %}" class="dashboard-btn secondary">
+            View My Books
+        </a>
+    </div>
+ 
+</div>
+ 
+{% endblock %}
