@@ -72,7 +72,7 @@ Environment files (`.env` and `.env.docker`) are created locally and must not be
 Clone the GitHub repository:
 
 ```bash
-git clone https://github.com/<your-username>/<repository-name>.git
+git clone https://github.com/surekha-rangam-xor/Personal_Book_Tracker.git
 cd Personal_Book_Tracker
 ```
 
