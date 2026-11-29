@@ -76,7 +76,6 @@ git clone https://github.com/surekha-rangam-xor/Personal_Book_Tracker.git
 cd Personal_Book_Tracker
 ```
 
-Replace `<your-username>` and `<repository-name>` with your actual GitHub username and repository name.
 
 If you already have the project folder on your computer, open that folder in your terminal or VS Code and continue with the setup instructions below.
 
@@ -273,30 +272,23 @@ The application follows Django's Model-View-Template (MVT) architecture.
 - **URL configuration:** Maps URL patterns to views.
 - **Django ORM:** Performs database operations through Python objects and query methods.
 
-## Docker Hub Image Publishing
+## Docker Hub Image
+The Personal Book Tracker Docker image is published on Docker Hub.
 
-After creating a Docker Hub account, replace `<dockerhub-username>` with your Docker Hub username.
-
-Build the image:
-
-```bash
-sudo docker compose --env-file .env.docker build web
-```
-
-Tag the image:
-
-```bash
-sudo docker tag personal_book_tracker-web:latest <dockerhub-username>/personal-book-tracker:latest
-```
-
-Sign in and push:
-
-```bash
-sudo docker login
-sudo docker push <dockerhub-username>/personal-book-tracker:latest
-```
-
-The image is published only after the push command succeeds.
+- Image: surekharangam/personal-book-tracker:latest
+- Pull the published image:
+- sudo docker pull surekharangam/personal-book-tracker:latest
+- To rebuild and publish an updated version of the image:
+- sudo docker compose --env-file .env.docker build web
+ 
+- sudo docker tag personal_book_tracker-web:latest surekharangam/personal-book-tracker:latest
+ 
+- sudo docker login
+ 
+- sudo docker push surekharangam/personal-book-tracker:latest
+- The image is available on Docker Hub after the push completes successfully.
+ 
+ 
 
 ## Important Notes
 
