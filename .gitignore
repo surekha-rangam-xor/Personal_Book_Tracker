@@ -4,7 +4,8 @@ venv/
  
 # Environment variables and secrets
 .env
- 
+.env.docker
+
 # Python cache
 __pycache__/
 *.py[cod]
