@@ -218,6 +218,9 @@ The commands use `sudo`, matching the current Ubuntu Docker setup. On systems co
 
 Django signals create activity records when a book is created, updated, or deleted.
 
+- Recent Activity section on the dashboard showing book names, operations (Added, Updated, Deleted), dates, and times.
+- Automatic book activity tracking using Django signals.
+
 ## Security and Data Protection
 
 - Django authentication protects user accounts and restricted pages.

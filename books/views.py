@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect,get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .forms import RegisterForm, BookForm
-from .models import Book
+from .models import Book,BookActivity
 from django.db.models import Q
 from django.contrib import messages
 from django.core.cache import cache
@@ -27,8 +27,15 @@ def home(request):
         }
  
         cache.set(cache_key, summary, timeout=300)
+
+        activities = BookActivity.objects.filter(
+    user=request.user
+).order_by('-timestamp')[:10]
  
-    return render(request, 'books/home.html', summary)
+    return render(request, 'books/home.html', {
+    'summary': summary,
+    'activities': activities
+})
 
 def register(request):
  
